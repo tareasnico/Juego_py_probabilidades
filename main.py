@@ -96,8 +96,6 @@ def reiniciar_sesion_juego():
 
 # --- BUCLE PRINCIPAL ---
 while True:
-    PANTALLA.fill(COLOR_FONDO)
-
     # --- Definición de Rects de Botones ---
     boton_jugar = pygame.Rect(250, 350, 300, 70)
     boton_instrucciones = pygame.Rect(250, 440, 300, 70)
@@ -113,7 +111,7 @@ while True:
     boton_cobrar_rect = pygame.Rect(300, 140, 200, 50)
     boton_apostar_denuevo_rect = pygame.Rect(275, 500, 250, 60)
     
-    # --- BUCLE DE EVENTOS (ESTRUCTURA CORREGIDA) ---
+    # ### ESTRUCTURA DE EVENTOS CORREGIDA Y CENTRALIZADA ###
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -191,8 +189,10 @@ while True:
                             estado_ronda = "apostando"
                             resultado_texto = ""
                             if dinero < 5: estado_general = "game_over"
-
+    
     # --- LÓGICA DE DIBUJADO ---
+    PANTALLA.fill(COLOR_FONDO)
+    
     if estado_general == "menu_principal":
         dibujar_texto("Sube o Baja", FUENTE_TITULO, BLANCO, 400, 150)
         dibujar_texto("Racha Ganadora", FUENTE_TITULO, AMARILLO_ORO, 400, 220)
